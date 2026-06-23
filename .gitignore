@@ -1,0 +1,10 @@
+node_modules
+dist
+.nx
+.env
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/imports/*
+!storage/imports/.gitkeep
+output/pdf/*
+tmp/pdfs/*

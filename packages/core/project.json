@@ -1,0 +1,10 @@
+{
+  "name": "core",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/core/src",
+  "targets": {
+    "build": { "command": "tsc -p packages/core/tsconfig.json" },
+    "typecheck": { "command": "tsc -p packages/core/tsconfig.json --noEmit" },
+    "test": { "command": "vitest run packages/core" }
+  }
+}

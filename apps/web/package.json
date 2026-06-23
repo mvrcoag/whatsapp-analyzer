@@ -1,0 +1,9 @@
+{
+  "name": "@whatsapp-analyzer/web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@whatsapp-analyzer/core": "workspace:*",
+    "react-router-dom": "^7.18.0"
+  }
+}

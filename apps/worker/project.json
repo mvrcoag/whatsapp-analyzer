@@ -1,0 +1,12 @@
+{
+  "name": "workers",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/worker/src",
+  "targets": {
+    "dev": { "command": "tsx watch apps/worker/src/main.ts" },
+    "build": { "command": "tsc -p apps/worker/tsconfig.json" },
+    "start": { "command": "tsx apps/worker/src/main.ts" },
+    "typecheck": { "command": "tsc -p apps/worker/tsconfig.json --noEmit" },
+    "test": { "command": "vitest run apps/worker" }
+  }
+}

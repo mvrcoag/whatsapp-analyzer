@@ -1,0 +1,6 @@
+{
+  "name": "@whatsapp-analyzer/api",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@whatsapp-analyzer/core": "workspace:*" }
+}

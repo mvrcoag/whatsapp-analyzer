@@ -1,0 +1,12 @@
+{
+  "name": "api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/api/src",
+  "targets": {
+    "dev": { "command": "tsx watch apps/api/src/main.ts" },
+    "build": { "command": "tsc -p apps/api/tsconfig.json" },
+    "start": { "command": "tsx apps/api/src/main.ts" },
+    "typecheck": { "command": "tsc -p apps/api/tsconfig.json --noEmit" },
+    "test": { "command": "vitest run apps/api" }
+  }
+}

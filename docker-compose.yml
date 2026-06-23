@@ -1,0 +1,86 @@
+services:
+  mongodb:
+    image: mongo:8
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: ["pnpm", "exec", "tsx", "watch", "apps/api/src/main.ts"]
+    env_file: .env
+    environment:
+      API_URL: http://localhost:5173
+      WEB_ORIGIN: http://localhost:5173
+      MONGODB_URI: mongodb://mongodb:27017/whatsapp-analyzer
+      REDIS_URL: redis://redis:6379
+      STORAGE_DIRECTORY: /app/storage/uploads
+      IMPORT_STAGING_DIRECTORY: /app/storage/imports
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - node-modules:/app/node_modules
+      - nx-cache:/app/.nx
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  workers:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: ["pnpm", "exec", "tsx", "watch", "apps/worker/src/main.ts"]
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/whatsapp-analyzer
+      REDIS_URL: redis://redis:6379
+      STORAGE_DIRECTORY: /app/storage/uploads
+      IMPORT_STAGING_DIRECTORY: /app/storage/imports
+    volumes:
+      - .:/app
+      - node-modules:/app/node_modules
+      - nx-cache:/app/.nx
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: ["pnpm", "exec", "vite", "--config", "apps/web/vite.config.ts"]
+    environment:
+      VITE_API_URL: ""
+      VITE_DEV_PROXY_TARGET: http://api:3000
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - node-modules:/app/node_modules
+      - nx-cache:/app/.nx
+    depends_on:
+      - api
+
+volumes:
+  mongodb-data:
+  node-modules:
+  nx-cache:
